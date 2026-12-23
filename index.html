@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111416">
+<title>D&D Companion</title>
+<style>
+:root{--bg:#101416;--panel:#1a2022;--panel2:#232b2d;--line:#354043;--text:#f2efe8;--muted:#a3aaa6;--gold:#c9a96a;--green:#80b69a;--red:#d97870;--blue:#8eaec2}
+*{box-sizing:border-box}
+body{margin:0;background-color:#0b1011;background-image:
+radial-gradient(ellipse at 8% 0%,rgba(164,119,57,.22),transparent 32%),
+radial-gradient(ellipse at 95% 22%,rgba(63,112,105,.16),transparent 35%),
+radial-gradient(circle at 50% 70%,rgba(44,59,57,.16),transparent 55%),
+linear-gradient(145deg,#12191a 0%,#0b1011 62%,#111819 100%);
+color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea{font:inherit}
+.app{max-width:560px;margin:auto;min-height:100vh;padding:18px 15px calc(104px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:800}.tagline{font-size:12px;color:var(--muted);margin-top:3px}
+.header-actions{display:flex;gap:7px}.iconbtn{width:41px;height:41px;border-radius:13px;border:1px solid #465252;background:linear-gradient(145deg,#303a3b,#1d2527);color:#e8d5ae;font-size:19px;box-shadow:0 4px 12px #0004;transition:.14s}
+.panel{background:linear-gradient(145deg,rgba(34,44,44,.97),rgba(19,26,28,.98));border:1px solid rgba(201,169,106,.24);border-radius:19px;padding:15px;margin:12px 0;box-shadow:0 13px 30px #0005,inset 0 1px 0 rgba(255,255,255,.045);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:2px;background:linear-gradient(180deg,rgba(201,169,106,.0),rgba(201,169,106,.55),rgba(201,169,106,0));opacity:.8}
+.panel>*{position:relative}
+.eyebrow{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.sub{font-size:12px;color:var(--muted)}h1{font-size:25px;line-height:1.15;margin:3px 0 4px}h2{font-size:16px;margin:18px 2px 8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.profile{display:flex;align-items:center;gap:12px;min-width:0}.profile-copy{flex:1;min-width:0}
+.avatar{width:72px;height:72px;flex:none;border-radius:19px;border:1px dashed #9b8154;background:radial-gradient(circle at 35% 25%,#4a4b40,#202829 72%);display:grid;place-items:center;overflow:hidden;color:#d9bd87;font-size:27px;position:relative;box-shadow:inset 0 0 22px #0005}
+.avatar:after{content:"＋";position:absolute;right:4px;bottom:4px;background:#a88b58;color:#151a1a;border-radius:50%;width:21px;height:21px;display:grid;place-items:center;font-size:15px;font-weight:800;border:2px solid #202829}
+.avatar img{width:100%;height:100%;object-fit:cover;display:none}.avatar.has-photo img{display:block}.avatar.has-photo .placeholder{display:none}
+.photo-hint{font-size:10px;color:var(--muted);margin-top:4px}
+input,textarea{width:100%;min-width:0;background:#141a1c;border:1px solid #3a4547;border-radius:10px;color:var(--text);padding:9px 10px;outline:none}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,106,.10)}
+.name-input{font-size:24px;font-weight:750;border:0!important;background:transparent!important;padding:0!important;border-radius:0}
+.small-input{padding:7px 8px;font-size:13px}
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.metric{background:#242d2f;border:1px solid #354043;border-radius:14px;padding:12px;min-width:0}
+.metric .value{font-size:29px;font-weight:780;letter-spacing:-.04em}
+.metric .value input{font-size:27px;font-weight:750;padding:0;border:0;background:transparent}
+.hp-line{display:flex;align-items:center;justify-content:space-between;gap:8px}.hp-current{font-size:28px;font-weight:780}.hp-current small{font-size:13px;color:var(--muted);font-weight:500}
+.hpbar{height:7px;border-radius:20px;background:#3a4241;overflow:hidden;margin:9px 0}.hpbar span{display:block;height:100%;width:84%;background:linear-gradient(90deg,#6eaa89,#a6c58e);border-radius:20px}
+.actions{display:flex;gap:6px}.btn{border:1px solid #53615e;background:linear-gradient(180deg,#394746,#263132);color:#f0eee6;border-radius:12px;padding:10px 13px;font-weight:680;font-size:13px;cursor:pointer;box-shadow:0 4px 11px #0004,inset 0 1px 0 #ffffff12;transition:transform .14s,border-color .14s,filter .14s}
+.btn.gold{background:linear-gradient(145deg,#806a43,#51432d);border-color:#b3955c;color:#fff0d0;box-shadow:0 4px 13px #0005,inset 0 1px 0 #ffffff25}
+.btn.subtle{background:linear-gradient(145deg,#293536,#1b2426);border-color:#414f4f;color:#c5cfca}
+.btn.danger{background:linear-gradient(145deg,#543431,#352525);border-color:#87514b;color:#f0b4a9}
+.btn:hover,.iconbtn:hover{border-color:var(--gold);filter:brightness(1.12)}.btn.gold{background:#57482f;border-color:#8e754a;color:#f5e8ca}.btn.subtle{background:transparent}.btn.danger{color:#e49a91}.btn:active,.iconbtn:active{transform:scale(.97)}
+.quick{width:36px;height:36px;padding:0;font-size:21px;border-radius:12px}
+.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.meta{background:linear-gradient(145deg,#293536,#1c2527);border:1px solid #455252;border-radius:14px;padding:10px;box-shadow:inset 0 1px 0 #ffffff09}
+.meta:nth-child(1){border-top:2px solid #9aafbd}.meta:nth-child(2){border-top:2px solid #c6a365}.meta:nth-child(3){border-top:2px solid #8eaa8f}.meta label{font-size:10px;color:var(--muted);display:block;margin-bottom:4px}.meta input{font-weight:700;padding:5px 6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#242d2f;border:1px solid #354043;border-radius:12px;padding:9px;text-align:center}.stat label{font-size:10px;color:var(--muted)}.stat input{text-align:center;font-size:20px;font-weight:750;padding:3px;border:0;background:transparent}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px}.section-head h2{margin:0}
+.inventory-box{padding:5px 13px}.inventory-scroll{max-height:190px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+.item{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid #354140}.item:last-child{border:0}.item-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#3b4747,#252e30);border:1px solid #465251;display:grid;place-items:center;font-size:18px;flex:none}
+.item-main{flex:1;min-width:0}.item-name{font-weight:650;font-size:13px;overflow-wrap:anywhere}.item-desc{font-size:11px;color:var(--muted)}.qty{font-size:12px;color:#e5d3ae;white-space:nowrap}
+.spell-list{padding:4px 13px}.spell{padding:13px 5px;border-bottom:1px solid #354140}.spell:last-child{border:0}.spell-name{font-weight:700;font-size:13px}.spell-desc{font-size:11px;color:var(--muted)}.counter{display:flex;align-items:center;gap:8px}.counter button{width:32px;height:32px;border-radius:11px;border:1px solid #53615e;background:linear-gradient(145deg,#394746,#232d2f);color:#f3e5c7;font-size:18px;box-shadow:0 3px 8px #0004}.counter strong{min-width:42px;text-align:center;font-size:13px}
+.note{font-size:11px;color:var(--muted);margin:8px 2px}
+.empty{padding:18px 10px;text-align:center;color:var(--muted);font-size:12px}
+.empty .empty-icon{font-size:25px;color:#b89a65;margin-bottom:5px}
+.empty b{display:block;color:#d9d0bd;font-size:13px;margin-bottom:3px}
+input::placeholder,textarea::placeholder{color:#697573;opacity:1}
+.section-head{margin-top:22px;padding:0 2px 2px}.section-head h2{letter-spacing:.01em}.section-head h2:before{content:'✦';color:#c6a365;font-size:12px;margin-right:8px;vertical-align:2px}
+.eyebrow{letter-spacing:.16em;color:#b5a27e}
+.profile{padding:9px 3px 12px;margin-bottom:5px;border-bottom:1px solid #ffffff13}
+.profile-copy{padding-left:3px}
+.name-input{letter-spacing:-.035em}
+.name-input::placeholder{color:#87918c;font-weight:600}
+.hpbar{background:#3a4843;border:1px solid #526057;height:8px}
+.inventory-box,.spell-list{background:linear-gradient(145deg,rgba(35,45,45,.97),rgba(19,26,27,.98))}
+.avatar:after{box-shadow:0 2px 7px #0008}
+nav{background:linear-gradient(180deg,#1d2728f5,#111819fa);border-top:1px solid #58605a;box-shadow:0 -8px 26px #0005}
+nav button{font-weight:650;letter-spacing:.015em}
+nav button .ico{filter:drop-shadow(0 2px 3px #0006)}
+@media(hover:hover){.stat:hover,.meta:hover,.metric:hover{border-color:#9c875d;transform:translateY(-1px);transition:.16s}.item:hover,.spell:hover{background:#ffffff05}}
+.profile{padding:5px 2px 8px}
+.metric{background:linear-gradient(145deg,#293435,#202829);border-color:#3b4949}
+.stat{background:linear-gradient(145deg,#293435,#202829)}
+
+.view{display:none}.view.active{display:block}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{min-width:0}.field label{font-size:10px;color:var(--muted);display:block;margin:0 0 5px}
+nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#171d1fee;backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+nav button{background:transparent;border:0;color:var(--muted);padding:7px 2px;border-radius:10px;font-size:10px}nav button.active{color:var(--gold);background:linear-gradient(180deg,#3a3326,#26251f);box-shadow:inset 0 0 0 1px #77613c}nav .ico{display:block;font-size:18px;margin-bottom:2px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#000a;z-index:10;align-items:flex-end;justify-content:center;padding:12px}.modal-backdrop.show{display:flex}.modal{width:min(560px,100%);background:#1b2224;border:1px solid var(--line);border-radius:18px;padding:16px;max-height:85vh;overflow:auto}.modal h3{margin:0 0 12px}.modal-actions{display:flex;gap:8px;margin-top:12px}.modal-actions .btn{flex:1}
+.toast{position:fixed;z-index:20;bottom:88px;left:50%;transform:translateX(-50%);background:#e8ddc8;color:#1b1b18;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:700;display:none;max-width:90%;text-align:center}
+@media(min-width:560px){body{padding:18px 0}.app{border:1px solid #2a3233;border-radius:24px;min-height:calc(100vh - 36px);background:#141819}}
+
+.health-card{background:linear-gradient(145deg,#2c3938 0%,#1c2829 60%,#202629 100%);border:1px solid #587064;border-top:2px solid #a6c38e;box-shadow:0 12px 30px #0005,inset 0 1px 0 #ffffff12}
+.armor-card{background:linear-gradient(145deg,#35332d 0%,#252725 62%,#1d2526 100%);border:1px solid #766443;border-top:2px solid #c9a96a;box-shadow:0 12px 30px #0005,inset 0 1px 0 #ffffff12}
+.health-heading{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.health-symbol{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:none;box-shadow:0 5px 13px #0005,inset 0 1px 0 #ffffff24}
+.health-symbol svg{width:38px;height:38px;filter:drop-shadow(0 3px 4px #0005)}
+.heart-symbol{background:linear-gradient(145deg,#653b3d,#35292c);border:1px solid #a66a69}
+.shield-symbol{background:linear-gradient(145deg,#665333,#332d23);border:1px solid #a68b56}
+.health-title{font-size:19px;font-weight:780;letter-spacing:-.02em}
+.hp-values{display:flex;align-items:end;gap:8px;margin:6px 0 8px}
+.hp-values label{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hp-values label span{font-size:10px;color:#b8c2bb}
+.hp-values input{font-size:28px;font-weight:800;letter-spacing:-.04em;padding:3px 7px;background:#111a19;border:1px solid #53675c;border-radius:10px;color:#eff4e9}
+.hp-divider{font-size:22px;color:#9daaa1;padding-bottom:5px}
+.hpbar{height:10px;border-radius:20px;background:#121b19;border:1px solid #506258;overflow:hidden;margin:10px 0 4px}
+.hpbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#6aaf83,#b2d38c);border-radius:20px;transition:width .2s}
+.hpbar-caption{display:flex;justify-content:space-between;font-size:10px;color:#b1beb4;margin-bottom:10px}
+.health-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.health-quick .btn{height:39px}
+.damage-btn{background:linear-gradient(145deg,#663d3b,#422b2c)!important;border-color:#9c625c!important;color:#ffe1d8!important}
+.heal-btn{background:linear-gradient(145deg,#3d684d,#294737)!important;border-color:#6eaa7e!important;color:#e3f6df!important}
+.health-adjust{display:grid;grid-template-columns:54px 1fr 1fr;gap:6px;align-items:center}
+.health-adjust input{height:38px;text-align:center;padding:5px;background:#121a19;border-color:#53675c}
+.health-adjust .btn{height:38px;padding:5px 6px;font-size:11px}
+.health-extra{display:flex;align-items:center;justify-content:space-between;padding:10px 1px 8px;border-bottom:1px solid #ffffff18;margin-top:5px}
+.temp-label{font-size:12px;color:#d4dfd5;font-weight:650}
+.health-extra input{width:70px;text-align:center;background:#111a19;border-color:#53675c}
+.death-saves{padding:10px 0 8px;border-bottom:1px solid #ffffff18}
+.death-title{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b8c2bb;margin-bottom:8px}
+.death-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.death-group{display:flex;align-items:center;gap:5px;font-size:10px;color:#c5cec7;background:#111a19a8;padding:6px;border-radius:9px}
+.death-group b{font-size:13px;color:#fff;min-width:12px;text-align:center}
+.death-group button{border:1px solid #52605a;background:#283332;color:#f1eee4;border-radius:7px;width:23px;height:23px;padding:0}
+.success-dot,.failure-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.success-dot{background:#83bd91;box-shadow:0 0 7px #83bd91}.failure-dot{background:#d77d75;box-shadow:0 0 7px #d77d75}
+.armor-value{display:flex;align-items:baseline;gap:9px;margin:16px 0 12px}
+.armor-value input{font-size:48px;font-weight:820;letter-spacing:-.05em;width:100%;max-width:160px;background:#171b18;border:1px solid #776443;border-radius:13px;padding:4px 10px;color:#f4e4c1}
+.armor-value span{font-size:13px;color:#cbb887;font-weight:750;letter-spacing:.12em}
+.armor-divider{height:1px;background:linear-gradient(90deg,#c9a96a88,transparent);margin:18px 0}
+.armor-field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.armor-field label{font-size:12px;color:#d5c9ad}.armor-field input{max-width:112px;background:#171b18;border-color:#776443}
+.armor-note{font-size:10px;line-height:1.45;color:#a9a397;margin-top:18px}
+@media(max-width:430px){.metric-grid{grid-template-columns:1fr;gap:10px}}\n@media(max-width:390px){.metric-grid{gap:7px}.metric{padding:10px}.health-symbol{width:42px;height:42px}.health-symbol svg{width:34px;height:34px}.health-title{font-size:17px}.hp-values input{font-size:24px}.death-row{grid-template-columns:1fr}.health-adjust{grid-template-columns:45px 1fr 1fr}}
+
+
+/* Compact aligned HP / AC row */
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+.compact-health,.compact-armor{height:174px;min-width:0;padding:12px 13px;display:flex;flex-direction:column;justify-content:space-between}
+.compact-health{background:linear-gradient(145deg,#293b37,#1a2828 78%);border:1px solid #587064;border-top:2px solid #a6c38e}
+.compact-armor{background:linear-gradient(145deg,#39352c,#252725 78%);border:1px solid #766443;border-top:2px solid #c9a96a}
+.compact-heading{display:flex;align-items:center;gap:9px;min-height:42px}
+.compact-label{font-size:14px;font-weight:760;letter-spacing:.01em;line-height:1.2}
+.health-symbol{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;flex:none;box-shadow:0 4px 10px #0005,inset 0 1px 0 #ffffff24}
+.health-symbol svg{width:31px;height:31px;filter:drop-shadow(0 2px 3px #0005)}
+.heart-symbol{background:linear-gradient(145deg,#653b3d,#35292c);border:1px solid #a66a69}
+.shield-symbol{background:linear-gradient(145deg,#665333,#332d23);border:1px solid #a68b56}
+.compact-health-value{display:flex;align-items:center;gap:6px;margin:3px 0}
+.compact-health-value input{width:calc(50% - 8px);min-width:0;text-align:center;font-size:25px;font-weight:820;letter-spacing:-.04em;padding:3px 2px;background:#111a19;border:1px solid #53675c;border-radius:9px;color:#eff4e9}
+.compact-health-value input::-webkit-inner-spin-button,.compact-armor-value input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.compact-health-value input[type=number],.compact-armor-value input[type=number]{-moz-appearance:textfield}
+.compact-slash{color:#aab7ad;font-size:18px}
+.compact-hpbar{height:6px;border-radius:20px;background:#121b19;border:1px solid #506258;overflow:hidden;margin:2px 0 4px}
+.compact-hpbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#6aaf83,#b2d38c);border-radius:20px;transition:width .18s}
+.compact-health-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#b1beb4;font-size:10px}
+.compact-stepper{display:flex;gap:6px}
+.compact-stepper button{width:31px;height:29px;border-radius:9px;border:1px solid #60766a;background:linear-gradient(145deg,#405a4c,#263a32);color:#eaf4e8;font-size:18px;font-weight:750;box-shadow:0 3px 7px #0004}
+.compact-stepper button:first-child{background:linear-gradient(145deg,#563b3b,#352728);border-color:#815754;color:#f4d6d1}
+.compact-armor-value{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.compact-armor-value input{width:100%;min-width:0;font-size:39px;font-weight:830;letter-spacing:-.05em;text-align:center;background:#171b18;border:1px solid #776443;border-radius:12px;padding:4px 5px;color:#f4e4c1}
+.compact-armor-value span{font-size:12px;color:#cbb887;font-weight:800;letter-spacing:.1em;flex:none}
+.armor-caption{font-size:10px;color:#aaa391;margin-top:3px}
+@media(max-width:350px){.compact-health,.compact-armor{height:165px;padding:10px}.compact-label{font-size:12px}.health-symbol{width:34px;height:34px}.health-symbol svg{width:27px;height:27px}.compact-health-value input{font-size:21px}.compact-armor-value input{font-size:34px}}
+
+
+.fold-section{margin:19px 0 16px}
+.fold-heading{display:flex;align-items:center;gap:10px;min-height:42px;position:relative;padding:0 1px 9px;margin-bottom:9px}
+.fold-heading:after{content:"";height:1px;flex:1;align-self:flex-end;margin:0 0 5px 8px;background:linear-gradient(100deg,rgba(201,169,106,.55),rgba(201,169,106,.12) 72%,transparent);transform:skewX(-28deg);transform-origin:left}
+.fold-toggle{width:25px;height:25px;flex:none;border-radius:8px;border:1px solid #8b754c;background:linear-gradient(145deg,#54452e,#292a25);color:#f0d7a4;font-size:17px;font-weight:800;line-height:1;display:grid;place-items:center;box-shadow:0 3px 8px #0005;cursor:pointer}
+.fold-toggle:active{transform:scale(.92)}
+.fold-title{min-width:0}
+.fold-title h2{margin:0;font-size:16px;letter-spacing:.015em}
+.fold-title .sub{display:block;font-size:10px;margin-top:2px}
+.fold-add{white-space:nowrap;padding:7px 10px;font-size:11px;z-index:1}
+.fold-content{overflow:hidden;max-height:1600px;opacity:1;transition:max-height .25s ease,opacity .2s ease,margin .2s ease}
+.fold-content.is-collapsed{max-height:0;opacity:0;pointer-events:none}
+.stats .stat input{font-size:20px;font-weight:780;text-align:center;letter-spacing:.015em}
+.stats .stat input::placeholder{font-size:12px;font-weight:500;letter-spacing:0}
+@media(max-width:390px){.fold-heading{gap:7px}.fold-title h2{font-size:14px}.fold-title .sub{font-size:9px}.fold-add{padding:7px 8px;font-size:10px}}
+
+
+/* Responsive layout: phones, Telegram Mini Apps, tablets and desktop */
+html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-gutter:stable}
+body{min-width:320px;min-height:100vh;min-height:100dvh;overscroll-behavior-y:contain}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input,textarea,button{ -webkit-appearance:none;appearance:none}
+input,textarea{font-size:16px; /* prevents automatic zoom on iPhone */ }
+.app{width:100%;max-width:560px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:
+ max(12px,env(safe-area-inset-top)) 14px calc(88px + env(safe-area-inset-bottom))}
+header{gap:10px;align-items:center}
+header>div:first-child{min-width:0}
+.tagline{max-width:34ch;line-height:1.35}
+.header-actions{flex:none}
+.iconbtn{min-width:44px;min-height:44px;width:44px;height:44px;cursor:pointer}
+.view{min-width:0}
+.profile{min-width:0}
+.name-input{min-width:0;width:100%;font-size:clamp(20px,5vw,25px)!important}
+.fold-section,.fold-content,.panel,.metric,.meta,.stat{min-width:0}
+.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.meta-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+nav{width:100%;max-width:560px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+nav button{min-height:48px}
+.btn,.fold-toggle,.counter button,.compact-stepper button{touch-action:manipulation}
+.modal-backdrop{padding:12px 12px max(12px,env(safe-area-inset-bottom))}
+.modal{max-height:min(85dvh,760px);overscroll-behavior:contain}
+.toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+.inventory-scroll{-webkit-overflow-scrolling:touch}
+@media(max-width:390px){
+  .app{padding-left:11px;padding-right:11px}
+  header{margin-bottom:12px}
+  .brand{font-size:10px}
+  .tagline{font-size:10px;max-width:27ch}
+  .header-actions{gap:5px}
+  .iconbtn{width:40px;height:40px;min-width:40px;min-height:40px}
+  .profile{gap:9px}
+  .avatar{width:62px;height:62px;border-radius:16px}
+  .metric-grid{gap:7px}
+  .compact-health,.compact-armor{height:160px;padding:9px}
+  .compact-heading{gap:6px;min-height:36px}
+  .compact-label{font-size:12px}
+  .health-symbol{width:33px;height:33px;border-radius:10px}
+  .health-symbol svg{width:26px;height:26px}
+  .compact-health-value input{font-size:21px;padding:3px 1px}
+  .compact-armor-value input{font-size:32px}
+  .compact-stepper button{width:29px;height:28px}
+  .meta-grid{gap:6px}
+  .meta{padding:8px 7px}
+  .meta label{font-size:9px}
+  .meta input{padding:6px 4px;font-size:16px}
+  .stat{padding:8px 4px}
+  .stats .stat input{font-size:18px}
+  .fold-heading{gap:6px}
+  .fold-title h2{font-size:14px}
+  .fold-title .sub{font-size:9px}
+  .fold-add{font-size:10px;padding:7px 7px}
+  nav{gap:2px;padding-top:7px}
+  nav button{font-size:9px}
+}
+@media(max-width:340px){
+  .meta-grid{grid-template-columns:1fr 1fr}
+  .meta:nth-child(3){grid-column:1/-1}
+  .fold-heading:after{margin-left:2px}
+  .fold-add{padding:6px 5px}
+}
+@media(min-width:600px){
+  .app{max-width:760px;padding:24px 24px calc(100px + env(safe-area-inset-bottom))}
+  nav{max-width:760px;padding-left:22px;padding-right:22px}
+  .profile{gap:16px}
+  .avatar{width:84px;height:84px}
+  .panel{padding:18px}
+  .metric-grid{gap:14px}
+  .compact-health,.compact-armor{height:190px;padding:16px}
+  .compact-label{font-size:16px}
+  .compact-health-value input{font-size:30px}
+  .compact-armor-value input{font-size:46px}
+  .meta-grid{gap:12px}
+  .meta{padding:13px}
+  .stats{gap:12px}
+  .stat{padding:13px}
+}
+@media(min-width:900px){
+  body{padding:20px 0}
+  .app{max-width:1120px;min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px);padding:24px 30px 110px;border:1px solid #2a3233;border-radius:24px;background:rgba(20,24,25,.94);box-shadow:0 20px 70px #0007}
+  header{margin-bottom:22px}
+  .brand{font-size:12px}
+  .tagline{font-size:13px}
+  .view#character.active{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:4px;align-items:start}
+  #character>.profile{grid-column:1/-1}
+  #character>.fold-section:nth-of-type(2),
+  #character>.fold-section:nth-of-type(3),
+  #character>.fold-section:nth-of-type(4){grid-column:1}
+  #character>.fold-section:nth-of-type(5),
+  #character>.fold-section:nth-of-type(6){grid-column:2}
+  #character>.fold-section:nth-of-type(5){grid-row:2}
+  #character>.fold-section:nth-of-type(6){grid-row:3}
+  .profile{padding:12px 4px 18px}
+  .avatar{width:96px;height:96px}
+  h1{font-size:30px}
+  .fold-section{margin:18px 0 22px}
+  .fold-title h2{font-size:18px}
+  .fold-title .sub{font-size:11px}
+  .metric-grid{gap:12px}
+  .compact-health,.compact-armor{height:188px}
+  .inventory-scroll{max-height:360px}
+  .panel{border-radius:20px}
+  nav{position:fixed;max-width:700px;bottom:18px;border:1px solid #58605a;border-radius:18px;padding:9px 16px calc(9px + env(safe-area-inset-bottom));box-shadow:0 8px 32px #0008}
+  .view:not(#character){max-width:900px;margin:0 auto}
+}
+@media(min-width:1200px){
+  .app{max-width:1240px;padding-left:42px;padding-right:42px}
+  .view#character.active{column-gap:34px}
+  nav{max-width:760px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:950px){
+  .app{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  header{margin-bottom:8px}
+  .profile{padding:3px 2px 7px}
+  .avatar{width:54px;height:54px}
+  nav{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  nav button{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div><div class="brand">D&D COMPANION</div><div class="tagline">Создай лист персонажа — начни с имени и портрета</div></div>
+  <div class="header-actions">
+    <button class="iconbtn" title="Выгрузить данные" onclick="openExport()">⇧</button>
+    <button class="iconbtn" title="Загрузить данные" onclick="openImportText()">⇩</button>
+    <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importJSON(event)">
+  </div>
+</header>
+
+<section class="view active" id="character">
+  <div class="profile">
+    <div class="profile-copy">
+      <div class="eyebrow">Лист персонажа</div>
+      <input id="charName" class="name-input" value="" placeholder="Имя персонажа" aria-label="Имя персонажа">
+      <div class="sub"><span id="raceShort">Раса</span> · <span id="classShort">Класс</span> · Уровень <span id="levelShort">—</span></div>
+      <div class="photo-hint">Добавь портрет персонажа</div>
+    </div>
+    <label class="avatar" id="avatarBox" for="photoInput" style="cursor:pointer">
+      <span class="placeholder">♙</span><img id="avatarImg" alt="Портрет персонажа">
+    </label>
+    <input id="photoInput" type="file" accept="image/*" hidden onchange="loadPhoto(event)">
+  </div>
+
+  <div class="fold-section">
+    <div class="fold-heading"><button class="fold-toggle" type="button" aria-expanded="true" aria-label="Свернуть здоровье и броню" onclick="toggleFold('vitals')">−</button><div class="fold-title"><h2>Здоровье и защита</h2><span class="sub">Основные показатели персонажа</span></div></div>
+    <div class="fold-content" id="fold-vitals">
+  <div class="metric-grid">
+    <div class="metric health-card compact-health">
+      <div class="compact-heading">
+        <div class="health-symbol heart-symbol" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M32 55S7 40 7 22C7 12 14 7 23 10c4 1 7 5 9 9 2-4 5-8 9-9 9-3 16 2 16 12 0 18-25 33-25 33Z" fill="url(#heartGrad)" stroke="#ffb0a7" stroke-width="2.2"/><path d="M15 22c1-5 5-8 10-7" fill="none" stroke="#ffe0d7" stroke-width="3" stroke-linecap="round"/><defs><linearGradient id="heartGrad" x1="10" y1="8" x2="53" y2="56"><stop stop-color="#ff8d86"/><stop offset="1" stop-color="#a93648"/></linearGradient></defs></svg>
+        </div>
+        <div class="compact-label">Здоровье</div>
+      </div>
+      <div class="compact-health-value">
+        <input id="hpInput" type="number" min="0" value="0" placeholder="—" aria-label="Текущее здоровье" oninput="hp=Math.max(0,Number(this.value)||0);renderHP();saveState()">
+        <span class="compact-slash">/</span>
+        <input id="maxhpInput" type="number" min="0" value="0" placeholder="—" aria-label="Максимальное здоровье" oninput="maxhp=Math.max(0,Number(this.value)||0);if(maxhp>0)hp=Math.min(hp,maxhp);renderHP();saveState()">
+      </div>
+      <div class="hpbar compact-hpbar"><span id="hpbar"></span></div>
+      <div class="compact-health-bottom">
+        <span id="hpPercent">Заполни HP</span>
+        <div class="compact-stepper">
+          <button type="button" onclick="changeHP(-1)" aria-label="Уменьшить здоровье">−</button>
+          <button type="button" onclick="changeHP(1)" aria-label="Увеличить здоровье">＋</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="metric armor-card compact-armor">
+      <div class="compact-heading">
+        <div class="health-symbol shield-symbol" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M32 5 53 13v15c0 14-8 24-21 31C19 52 11 42 11 28V13L32 5Z" fill="url(#shieldGrad)" stroke="#d7c18e" stroke-width="2.2"/><path d="M32 12 46 17v11c0 10-5 18-14 24-9-6-14-14-14-24V17l14-5Z" fill="none" stroke="#f0dfb8" stroke-opacity=".55" stroke-width="1.5"/><path d="m23 31 6 6 13-15" fill="none" stroke="#f6e8c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="shieldGrad" x1="12" y1="5" x2="54" y2="58"><stop stop-color="#d5b875"/><stop offset="1" stop-color="#68502e"/></linearGradient></defs></svg>
+        </div>
+        <div class="compact-label">Класс брони</div>
+      </div>
+      <div class="compact-armor-value">
+        <input id="ac" type="number" value="" placeholder="—" aria-label="Класс брони" onchange="saveState()">
+        <span>КБ</span>
+      </div>
+      <div class="armor-caption">Значение вводится вручную</div>
+    </div>
+  </div>
+    </div>
+  </div>
+  <div class="fold-section">
+    <div class="fold-heading"><button class="fold-toggle" type="button" aria-expanded="true" aria-label="Свернуть дополнительные показатели" onclick="toggleFold('details')">−</button><div class="fold-title"><h2>Дополнительные показатели</h2><span class="sub">Инициатива, бонус мастерства и уровень</span></div></div>
+    <div class="fold-content" id="fold-details">
+      <div class="meta-grid">
+        <div class="meta"><label>Инициатива</label><input id="initiative" value="" placeholder="—" onchange="saveState()"></div>
+        <div class="meta"><label>Бонус мастерства</label><input id="proficiency" value="" placeholder="—" onchange="saveState()"></div>
+        <div class="meta"><label>Уровень</label><input id="level" type="number" value="" placeholder="—" onchange="syncHeader();saveState()"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fold-section">
+    <div class="fold-heading"><button class="fold-toggle" type="button" aria-expanded="true" aria-label="Свернуть характеристики" onclick="toggleFold('characteristics')">−</button><div class="fold-title"><h2>Характеристики</h2><span class="sub">Бонусы и штрафы · например +2 или −1</span></div></div>
+    <div class="fold-content" id="fold-characteristics">
+      <div class="stats">
+        <div class="stat"><label>СИЛА</label><input id="str" type="text" inputmode="text" value="" placeholder="+0 / −0" onchange="saveState()"></div>
+        <div class="stat"><label>ЛОВКОСТЬ</label><input id="dex" type="text" inputmode="text" value="" placeholder="+0 / −0" onchange="saveState()"></div>
+        <div class="stat"><label>ТЕЛОСЛОЖЕНИЕ</label><input id="con" type="text" inputmode="text" value="" placeholder="+0 / −0" onchange="saveState()"></div>
+        <div class="stat"><label>ИНТЕЛЛЕКТ</label><input id="int" type="text" inputmode="text" value="" placeholder="+0 / −0" onchange="saveState()"></div>
+        <div class="stat"><label>МУДРОСТЬ</label><input id="wis" type="text" inputmode="text" value="" placeholder="+0 / −0" onchange="saveState()"></div>
+        <div class="stat"><label>ХАРИЗМА</label><input id="cha" type="text" inputmode="text" value="" placeholder="+0 / −0" onchange="saveState()"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fold-section">
+    <div class="fold-heading"><button class="fold-toggle" type="button" aria-expanded="true" aria-label="Свернуть инвентарь" onclick="toggleFold('inventory')">−</button><div class="fold-title"><h2>Инвентарь</h2><span class="sub">Предметы и снаряжение</span></div><button class="btn gold fold-add" onclick="openItemEditor()">＋ Добавить</button></div>
+    <div class="fold-content" id="fold-inventory">
+  <div class="panel inventory-box">
+    <div class="row" style="padding:7px 0 5px"><span class="sub">Предметы персонажа</span><span class="sub" id="itemCount">3 предмета</span></div>
+    <div class="inventory-scroll" id="inventoryPreview"></div>
+  </div>
+
+  </div>
+  </div>
+  <div class="fold-section">
+    <div class="fold-heading"><button class="fold-toggle" type="button" aria-expanded="true" aria-label="Свернуть заклинания" onclick="toggleFold('spells')">−</button><div class="fold-title"><h2>Заклинания</h2><span class="sub">Отдельный счётчик для каждого</span></div><button class="btn gold fold-add" onclick="openSpellEditor()">＋ Добавить</button></div>
+    <div class="fold-content" id="fold-spells">
+      <div class="panel spell-list" id="spellPreview"></div>
+      <p class="note">У каждого заклинания свой независимый лимит использований.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="inventory">
+  <div class="eyebrow">Снаряжение и предметы</div><h1>Инвентарь</h1><p class="sub">Добавляй оружие, броню, расходники и любые другие предметы.</p>
+  <div class="panel"><div class="row"><div><div class="eyebrow">Валюта</div><input id="currency" value="" placeholder="Например, 25 зм" style="font-size:22px;font-weight:750;width:min(100%,220px)" onchange="saveState()"></div><button class="btn gold" onclick="openItemEditor()">＋ Предмет</button></div></div>
+  <div class="panel inventory-box"><div id="inventoryFull"></div></div>
+  <p class="note">Список можно прокручивать. Предметы сохраняются в данных персонажа.</p>
+</section>
+
+<section class="view" id="abilities">
+  <div class="eyebrow">Заклинания и способности</div><h1>Использования</h1><p class="sub">Добавь каждое заклинание отдельно и задай ему собственный лимит.</p>
+  <div class="panel"><div class="row"><div><b>Мои заклинания</b><div class="sub">Отдельный счётчик у каждого</div></div><button class="btn gold" onclick="openSpellEditor()">＋ Добавить</button></div></div>
+  <div class="panel spell-list" id="spellFull"></div>
+  <div class="panel"><div class="eyebrow">Принцип работы</div><p class="sub">Для каждого заклинания задаётся собственное общее количество использований. Кнопки − и + отмечают потраченные и восстановленные использования независимо от других заклинаний.</p></div>
+</section>
+
+<section class="view" id="details">
+  <div class="eyebrow">Личные сведения</div><h1>Информация</h1><p class="sub">Заполняй только те поля, которые нужны твоему персонажу.</p>
+  <div class="panel formgrid">
+    <div class="field"><label>Раса</label><input id="race" value="" placeholder="Например, эльф" onchange="syncHeader();saveState()"></div>
+    <div class="field"><label>Класс</label><input id="charClass" value="" placeholder="Например, следопыт" onchange="syncHeader();saveState()"></div>
+    <div class="field"><label>Предыстория</label><input id="background" value="" placeholder="Предыстория" onchange="saveState()"></div>
+    <div class="field"><label>Мировоззрение</label><input id="alignment" value="" placeholder="Мировоззрение" onchange="saveState()"></div>
+    <div class="field"><label>Опыт</label><input id="xp" type="number" value="" placeholder="Опыт" onchange="saveState()"></div>
+    <div class="field"><label>Языки</label><input id="languages" value="" placeholder="Языки" onchange="saveState()"></div>
+    <div class="field" style="grid-column:1/-1"><label>Черты и особенности</label><textarea id="traits" rows="3" onchange="saveState()"></textarea></div>
+    <div class="field" style="grid-column:1/-1"><label>Заметки</label><textarea id="notes" rows="4" placeholder="Личные заметки о персонаже..." onchange="saveState()"></textarea></div>
+  </div>
+  <div class="panel"><b>Перенос персонажа</b><p class="sub">Переноси персонажа через текст: скопируй его в Telegram «Избранное», а на другом устройстве вставь обратно. Портрет добавляется отдельно.</p><div class="actions"><button class="btn gold" onclick="openExport()">⇧ Экспорт текстом</button><button class="btn" onclick="openImportText()">⇩ Импорт текстом</button></div><div class="actions" style="margin-top:8px"><button class="btn subtle" onclick="document.getElementById('importFile').click()">Дополнительно: загрузить JSON-файл</button></div></div>
+</section>
+</div>
+
+<nav>
+<button class="active" data-view="character"><span class="ico">♙</span>Персонаж</button>
+<button data-view="inventory"><span class="ico">▣</span>Инвентарь</button>
+<button data-view="abilities"><span class="ico">✧</span>Заклинания</button>
+<button data-view="details"><span class="ico">☷</span>Информация</button>
+</nav>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let hp=0,maxhp=0,photoData="",items=[],spells=[];
+const fieldIds=["charName","ac","speed","initiative","proficiency","level","str","dex","con","int","wis","cha","currency","race","charClass","background","alignment","xp","languages","traits","notes"];
+const foldState={vitals:false,details:false,characteristics:false,inventory:false,spells:false};
+function toggleFold(name){
+ const content=$("fold-"+name),button=document.querySelector('[onclick="toggleFold(\''+name+'\')"]');
+ if(!content||!button)return;
+ const collapsed=!content.classList.contains("is-collapsed");
+ content.classList.toggle("is-collapsed",collapsed);
+ button.textContent=collapsed?"+":"−";
+ button.setAttribute("aria-expanded",String(!collapsed));
+ button.setAttribute("aria-label",(collapsed?"Развернуть ":"Свернуть ")+({vitals:"здоровье и броню",details:"дополнительные показатели",characteristics:"характеристики",inventory:"инвентарь",spells:"заклинания"}[name]));
+ foldState[name]=collapsed;
+ try{localStorage.setItem("dnd-companion-folds",JSON.stringify(foldState))}catch(e){}
+}
+function restoreFolds(){
+ try{const saved=JSON.parse(localStorage.getItem("dnd-companion-folds")||"{}");Object.keys(foldState).forEach(name=>{if(saved[name])toggleFold(name)})}catch(e){}
+}
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2300)}
+function renderHP(){
+ const current=$("hpInput"),maximum=$("maxhpInput");
+ if(current && document.activeElement!==current)current.value=hp;
+ if(maximum && document.activeElement!==maximum)maximum.value=maxhp;
+ const pct=maxhp>0?Math.max(0,Math.min(100,hp/maxhp*100)):0;
+ $("hpbar").style.width=pct+"%";
+ $("hpPercent").textContent=maxhp>0?Math.round(pct)+"% HP":"Заполни HP";
+}
+function changeHP(delta){
+ hp=Math.max(0,hp+delta);
+ if(maxhp>0)hp=Math.min(maxhp,hp);
+ renderHP();saveState();
+}
+function adjustHP(){
+ const m=prompt("Максимальное здоровье:",maxhp);
+ if(m===null)return;
+ const n=prompt("Текущее здоровье:",hp);
+ if(n===null)return;
+ if(m.trim()!==""&&!isNaN(m))maxhp=Math.max(0,Number(m));
+ if(n.trim()!==""&&!isNaN(n))hp=Math.max(0,Number(n));
+ if(maxhp>0)hp=Math.min(hp,maxhp);
+ renderHP();saveState();
+}
+function syncHeader(){
+ $("raceShort").textContent=$("race").value.trim()||"Раса";
+ $("classShort").textContent=$("charClass").value.trim()||"Класс";
+ $("levelShort").textContent=$("level").value.trim()||"—";
+}
+function loadPhoto(e){const f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){toast("Выбери файл изображения");return}const r=new FileReader();r.onload=()=>{photoData=r.result;$("avatarImg").src=photoData;$("avatarBox").classList.add("has-photo");saveState();toast("Портрет добавлен")};r.readAsDataURL(f);e.target.value=""}
+function renderInventory(){
+ const row=(x,i)=>`<div class="item"><div class="item-icon">${esc(x.icon||"🎒")}</div><div class="item-main"><div class="item-name">${esc(x.name)}</div><div class="item-desc">${esc(x.type||"Предмет")}${x.weight?" · "+esc(x.weight):""}</div></div><span class="qty">${Number(x.qty)||0} шт.</span><button class="btn subtle" aria-label="Изменить предмет" onclick="openItemEditor(${i})">✎</button></div>`;
+ $("inventoryPreview").innerHTML=items.length?items.map(row).join(""):'<div class="empty"><div class="empty-icon">✧</div><b>Пока нет предметов</b>Нажми «Добавить предмет», чтобы заполнить инвентарь.</div>';
+ $("inventoryFull").innerHTML=items.length?items.map((x,i)=>`<div class="item"><div class="item-icon">${esc(x.icon||"🎒")}</div><div class="item-main"><div class="item-name">${esc(x.name)}</div><div class="item-desc">${esc(x.type||"Предмет")}${x.weight?" · "+esc(x.weight):""}</div></div><span class="qty">${Number(x.qty)||0} шт.</span><button class="btn subtle" onclick="openItemEditor(${i})">✎</button></div>`).join(""):'<div class="empty"><div class="empty-icon">✧</div><b>Пока нет предметов</b>Нажми «Добавить предмет», чтобы заполнить инвентарь.</div>';
+ $("itemCount").textContent=items.length+" предмет.";
+}
+function renderSpells(){
+ const row=(s,i)=>`<div class="spell"><div class="row"><div style="min-width:0"><div class="spell-name">${esc(s.name)}</div><div class="spell-desc">${esc(s.level||"Заклинание")}${s.description?" · "+esc(s.description):""}</div></div><div class="counter"><button aria-label="Уменьшить использования" onclick="spellCount(${i},-1)">−</button><strong>${Math.max(0,Number(s.used)||0)} / ${Math.max(0,Number(s.total)||0)}</strong><button aria-label="Увеличить использования" onclick="spellCount(${i},1)">+</button></div></div></div>`;
+ const html=spells.length?spells.map(row).join(""):'<div class="sub" style="padding:15px 0">Заклинаний пока нет. Добавь первое.</div>';
+ $("spellPreview").innerHTML=html;$("spellFull").innerHTML=html;
+}
+function spellCount(i,d){const s=spells[i];s.used=Math.max(0,Math.min(Number(s.total)||0,(Number(s.used)||0)+d));renderSpells();saveState()}
+function openItemEditor(i=-1){const x=i>=0?items[i]:{name:"",type:"Предмет",qty:1,weight:"",icon:"🎒"};$("modalContent").innerHTML=`<h3>${i>=0?"Изменить предмет":"Новый предмет"}</h3><div class="formgrid"><div class="field" style="grid-column:1/-1"><label>Название</label><input id="editName" value="${esc(x.name)}"></div><div class="field"><label>Тип</label><input id="editType" value="${esc(x.type)}"></div><div class="field"><label>Количество</label><input id="editQty" type="number" min="0" value="${Number(x.qty)||0}"></div><div class="field"><label>Вес</label><input id="editWeight" value="${esc(x.weight||"")}"></div><div class="field"><label>Иконка / эмодзи</label><input id="editIcon" value="${esc(x.icon||"🎒")}"></div></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Отмена</button>${i>=0?`<button class="btn danger" onclick="deleteItem(${i})">Удалить</button>`:""}<button class="btn gold" onclick="saveItem(${i})">Сохранить</button></div>`;showModal()}
+function saveItem(i){const x={name:$("editName").value.trim(),type:$("editType").value.trim(),qty:Math.max(0,Number($("editQty").value)||0),weight:$("editWeight").value.trim(),icon:$("editIcon").value.trim()||"🎒"};if(!x.name){toast("Укажи название предмета");return}if(i>=0)items[i]=x;else items.push(x);closeModal();renderInventory();saveState();toast("Инвентарь обновлён")}
+function deleteItem(i){if(confirm("Удалить предмет «"+items[i].name+"»?")){items.splice(i,1);closeModal();renderInventory();saveState()}}
+function openSpellEditor(i=-1){const s=i>=0?spells[i]:{name:"",level:"",total:1,used:0,description:""};$("modalContent").innerHTML=`<h3>${i>=0?"Изменить заклинание":"Новое заклинание"}</h3><div class="formgrid"><div class="field" style="grid-column:1/-1"><label>Название</label><input id="spellName" value="${esc(s.name)}"></div><div class="field"><label>Круг / тип</label><input id="spellLevel" value="${esc(s.level||"")}"></div><div class="field"><label>Всего использований</label><input id="spellTotal" type="number" min="0" value="${Number(s.total)||0}"></div><div class="field"><label>Уже использовано</label><input id="spellUsed" type="number" min="0" value="${Number(s.used)||0}"></div><div class="field"><label>Примечание</label><input id="spellDesc" value="${esc(s.description||"")}"></div></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Отмена</button>${i>=0?`<button class="btn danger" onclick="deleteSpell(${i})">Удалить</button>`:""}<button class="btn gold" onclick="saveSpell(${i})">Сохранить</button></div>`;showModal()}
+function saveSpell(i){const total=Math.max(0,Number($("spellTotal").value)||0);const s={name:$("spellName").value.trim(),level:$("spellLevel").value.trim(),total,used:Math.max(0,Math.min(total,Number($("spellUsed").value)||0)),description:$("spellDesc").value.trim()};if(!s.name){toast("Укажи название заклинания");return}if(i>=0)spells[i]=s;else spells.push(s);closeModal();renderSpells();saveState();toast("Заклинание сохранено")}
+function deleteSpell(i){if(confirm("Удалить заклинание «"+spells[i].name+"»?")){spells.splice(i,1);closeModal();renderSpells();saveState()}}
+function showModal(){$("modalBackdrop").classList.add("show")}function closeModal(){$("modalBackdrop").classList.remove("show")}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function collectState(){
+ const fields={};
+ fieldIds.forEach(id=>{const el=$(id);if(el)fields[id]=el.value});
+ return {format:"dnd-companion-character",version:3,exportedAt:new Date().toISOString(),fields,hp,maxhp,photoData,items,spells};
+}
+function saveState(){try{localStorage.setItem("dnd-companion-state-v7",JSON.stringify(collectState()))}catch(e){toast("Не удалось сохранить данные локально")}}
+function restoreState(data){if(!data||data.format!=="dnd-companion-character")throw new Error("Это не файл персонажа D&D Companion");const f=data.fields||{};fieldIds.forEach(id=>{const el=$(id);if(el&&f[id]!==undefined)el.value=f[id]});hp=Math.max(0,Number(data.hp??0));maxhp=Math.max(0,Number(data.maxhp??0));photoData=data.photoData||"";if(photoData){$("avatarImg").src=photoData;$("avatarBox").classList.add("has-photo")}else{$("avatarImg").removeAttribute("src");$("avatarBox").classList.remove("has-photo")}items=Array.isArray(data.items)?data.items:[];spells=Array.isArray(data.spells)?data.spells:[];renderHP();syncHeader();renderInventory();renderSpells();saveState()}
+function importJSON(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(confirm("Загрузить персонажа из файла? Текущие данные на этом устройстве будут заменены.")){restoreState(data);toast("Персонаж восстановлен")}}catch(err){alert("Не удалось загрузить файл: "+err.message)}e.target.value=""};reader.readAsText(file)}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function encodeCharacterText(data){
+ const json=JSON.stringify(data);
+ const bytes=new TextEncoder().encode(json);
+ let binary="";
+ for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
+ return "DND-COMPANION-TEXT-V1\n"+btoa(binary);
+}
+function decodeCharacterText(text){
+ const raw=String(text||"").trim();
+ if(!raw)throw new Error("Вставь текст экспорта персонажа");
+ if(raw.startsWith("DND-COMPANION-TEXT-V1\n")){
+  const binary=atob(raw.slice("DND-COMPANION-TEXT-V1\n".length).trim());
+  const bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+ }
+ // Совместимость с обычным JSON, если пользователь вставил его вручную.
+ return JSON.parse(raw);
+}
+function characterTextForExport(){const d=collectState();d.photoData="";return encodeCharacterText(d)}
+async function copyCharacterText(){
+ const area=$("exportText");const text=area.value;
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);toast("Текст скопирован. Отправь его в Избранное Telegram.");return}
+ }catch(e){}
+ area.focus();area.select();area.setSelectionRange(0,area.value.length);
+ let copied=false;try{copied=document.execCommand("copy")}catch(e){}
+ if(copied)toast("Текст скопирован. Отправь его в Избранное Telegram.");
+ else toast("Текст выделен. Удерживай его и выбери «Копировать».");
+}
+function openExport(){
+ try {
+ const text=characterTextForExport();
+ $("modalContent").innerHTML=`<h3>Экспорт персонажа</h3><p class="sub">Скопируй этот текст и отправь его себе в Telegram → «Избранное». Для восстановления вставь его в импорт на другом устройстве. Портрет не включён — его нужно добавить отдельно.</p><textarea id="exportText" rows="7" readonly spellcheck="false" style="font-size:11px;line-height:1.35;overflow-wrap:anywhere;word-break:break-all">${text}</textarea><div class="modal-actions"><button class="btn" onclick="closeModal()">Закрыть</button><button class="btn gold" onclick="copyCharacterText()">Скопировать текст</button></div><div class="modal-actions"><button class="btn subtle" onclick="exportJSON()">Резервная копия JSON</button><button class="btn subtle" onclick="exportPNG()">Карточка PNG</button></div>`;
+ showModal();
+ } catch(err) {
+  $("modalContent").innerHTML=`<h3>Экспорт персонажа</h3><p class="sub">Не удалось подготовить экспорт: ${esc(err.message||err)}</p><div class="modal-actions"><button class="btn gold" onclick="closeModal()">Закрыть</button></div>`;
+  showModal();
+ }
+}
+function openImportText(){
+ $("modalContent").innerHTML=`<h3>Импорт персонажа</h3><p class="sub">Открой сообщение с экспортом в Telegram «Избранное», скопируй весь текст и вставь его сюда. Текущие данные персонажа будут заменены. Портрет добавляется отдельно.</p><textarea id="importText" rows="7" placeholder="Вставь сюда текст D&D Companion…" style="font-size:12px;line-height:1.35;overflow-wrap:anywhere;word-break:break-all"></textarea><div class="modal-actions"><button class="btn" onclick="closeModal()">Отмена</button><button class="btn gold" onclick="importCharacterText()">Восстановить персонажа</button></div>`;
+ showModal();
+}
+function importCharacterText(){
+ try{
+  const data=decodeCharacterText($("importText").value);
+  if(!data||data.format!=="dnd-companion-character")throw new Error("Это не экспорт D&D Companion");
+  if(!confirm("Загрузить этого персонажа? Текущие данные на устройстве будут заменены. Портрет можно добавить отдельно."))return;
+  restoreState(data);closeModal();toast("Персонаж восстановлен");
+ }catch(err){alert("Не удалось импортировать персонажа: "+err.message)}
+}
+function exportJSON(){const d=collectState();const blob=new Blob([JSON.stringify(d,null,2)],{type:"application/json"});downloadBlob(blob,safeName(d.fields.charName)+"_character.json");closeModal();toast("JSON-файл подготовлен")}
+function safeName(s){return String(s||"character").toLowerCase().replace(/[^a-zа-яё0-9_-]+/gi,"_").replace(/^_+|_+$/g,"")||"character"}
+function exportPNG(){
+ const d=collectState(),c=document.createElement("canvas");c.width=1200;c.height=1600;const ctx=c.getContext("2d");
+ const grad=ctx.createLinearGradient(0,0,1200,1600);grad.addColorStop(0,"#293234");grad.addColorStop(1,"#111719");ctx.fillStyle=grad;ctx.fillRect(0,0,1200,1600);
+ const round=(x,y,w,h,r,fill,stroke="#465153")=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()};
+ const txt=(s,x,y,size=30,color="#f2efe8",weight="500")=>{ctx.fillStyle=color;ctx.font=weight+" "+size+"px system-ui, sans-serif";ctx.fillText(String(s??""),x,y)};
+ const f=d.fields||{},name=f.charName||"Персонаж";
+ txt("D&D COMPANION",70,75,24,"#c9a96a","700");txt(name,70,155,64,"#f2efe8","750");
+ txt(`${f.race||""} · ${f.charClass||""} · Уровень ${f.level||""}`,72,205,27,"#aeb7b2");
+ if(d.photoData){const img=new Image();img.onload=()=>{ctx.save();ctx.beginPath();ctx.roundRect(930,75,190,190,24);ctx.clip();ctx.drawImage(img,930,75,190,190);ctx.restore();finish()};img.onerror=finish;img.src=d.photoData}else finish();
+ function finish(){
+  round(70,260,1060,190,22,"#20292b");txt("ЗДОРОВЬЕ",100,315,22,"#aeb7b2","700");txt(`${d.hp} / ${d.maxhp} HP`,100,390,54,"#91c3a2","750");txt("КЛАСС БРОНИ",610,315,22,"#aeb7b2","700");txt(f.ac||"—",610,390,54,"#f2efe8","750");txt(`Скорость: ${f.speed||"—"}     Инициатива: ${f.initiative||"—"}     Бонус мастерства: ${f.proficiency||"—"}`,100,425,22,"#c6ccc7");
+  txt("ХАРАКТЕРИСТИКИ",70,525,25,"#c9a96a","700");
+  const stats=[["СИЛА",f.str],["ЛОВКОСТЬ",f.dex],["ТЕЛОСЛОЖЕНИЕ",f.con],["ИНТЕЛЛЕКТ",f.int],["МУДРОСТЬ",f.wis],["ХАРИЗМА",f.cha]];
+  stats.forEach((s,i)=>{const x=70+(i%3)*365,y=555+Math.floor(i/3)*120;round(x,y,335,90,16,"#242e30");txt(s[0],x+22,y+35,18,"#aeb7b2","700");txt(s[1]||"—",x+22,y+72,31,"#f2efe8","750")});
+  txt("ИНВЕНТАРЬ",70,850,25,"#c9a96a","700");let iy=895;(d.items||[]).slice(0,9).forEach(it=>{txt(`${it.icon||"•"}  ${it.name}  ×${it.qty}`,90,iy,23);iy+=43});if((d.items||[]).length>9)txt(`И ещё предметов: ${d.items.length-9}`,90,iy,20,"#aeb7b2");
+  const sy=Math.max(iy+65,iy>1100?iy+30:1190);txt("ЗАКЛИНАНИЯ И ИСПОЛЬЗОВАНИЯ",70,sy,25,"#c9a96a","700");let y=sy+50;(d.spells||[]).slice(0,6).forEach(s=>{txt(`${s.name} — использовано ${s.used} из ${s.total}`,90,y,21);y+=39});if(!(d.spells||[]).length)txt("Заклинания не добавлены",90,y,20,"#aeb7b2");
+  txt("Экспортировано из D&D Companion",70,1535,17,"#7f8a86");
+  c.toBlob(blob=>{if(blob){downloadBlob(blob,safeName(name)+"_character.png");closeModal();toast("PNG-карточка подготовлена")}else alert("Не удалось создать PNG")});
+ }
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.view).classList.add("active")}));
+$("charName").addEventListener("input",saveState);
+["race","charClass","level"].forEach(id=>{
+ const el=$(id);
+ if(el){el.addEventListener("input",()=>{syncHeader();saveState()});el.addEventListener("change",()=>{syncHeader();saveState()});}
+});
+(function init(){try{const saved=localStorage.getItem("dnd-companion-state-v7");if(saved)restoreState(JSON.parse(saved));else{renderHP();renderInventory();renderSpells();syncHeader()}}catch(e){renderHP();renderInventory();renderSpells();syncHeader()}restoreFolds()})();
+</script>
+</body>
+</html>
